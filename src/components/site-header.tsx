@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { PwaInstallButton } from "@/components/pwa-install-button";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
@@ -75,37 +76,43 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Button asChild size="sm" className="hidden xl:inline-flex">
-          <Link href="/devis">Demander un devis</Link>
-        </Button>
+        <div className="hidden items-center gap-3 xl:flex">
+          <PwaInstallButton />
+          <Button asChild size="sm">
+            <Link href="/devis">Demander un devis</Link>
+          </Button>
+        </div>
 
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[rgba(244,213,138,0.3)] text-background transition-colors hover:border-light-gold hover:text-light-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold xl:hidden"
-          aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-          aria-expanded={isMobileMenuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
-        >
-          <span aria-hidden="true" className="relative h-5 w-5">
-            <span
-              className={`absolute left-0 top-1.25 h-0.5 w-5 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
-                isMobileMenuOpen ? "translate-y-1.25 rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`absolute left-0 top-2.5 h-0.5 w-5 rounded-full bg-current transition-opacity duration-150 ease-out motion-reduce:transition-none ${
-                isMobileMenuOpen ? "opacity-0" : "opacity-100"
-              }`}
-            />
-            <span
-              className={`absolute left-0 top-3.75 h-0.5 w-5 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
-                isMobileMenuOpen ? "-translate-y-1.25 -rotate-45" : ""
-              }`}
-            />
-          </span>
-        </button>
+        <div className="flex shrink-0 items-center gap-2 xl:hidden">
+          <PwaInstallButton compact />
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[rgba(244,213,138,0.3)] text-background transition-colors hover:border-light-gold hover:text-light-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+          >
+            <span aria-hidden="true" className="relative h-5 w-5">
+              <span
+                className={`absolute left-0 top-1.25 h-0.5 w-5 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                  isMobileMenuOpen ? "translate-y-1.25 rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-2.5 h-0.5 w-5 rounded-full bg-current transition-opacity duration-150 ease-out motion-reduce:transition-none ${
+                  isMobileMenuOpen ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-3.75 h-0.5 w-5 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                  isMobileMenuOpen ? "-translate-y-1.25 -rotate-45" : ""
+                }`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
 
       <nav
