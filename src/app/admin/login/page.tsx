@@ -2,11 +2,13 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -75,16 +77,31 @@ export default function AdminLoginPage() {
             <label htmlFor="password" className="text-sm font-medium text-foreground">
               Mot de passe
             </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              minLength={16}
-              maxLength={1024}
-              className="h-12 w-full rounded-xl border border-line bg-background px-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            />
+            <div className="relative">
+              <input
+                id="password"
+                name="password"
+                type={isPasswordVisible ? "text" : "password"}
+                autoComplete="current-password"
+                required
+                minLength={16}
+                maxLength={1024}
+                className="h-12 w-full rounded-xl border border-line bg-background px-4 pr-12 text-sm outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              />
+              <button
+                type="button"
+                aria-label={isPasswordVisible ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+                aria-pressed={isPasswordVisible}
+                onClick={() => setIsPasswordVisible((visible) => !visible)}
+                className="absolute inset-y-0 right-0 inline-flex w-12 items-center justify-center rounded-r-xl text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                {isPasswordVisible ? (
+                  <EyeOff aria-hidden="true" size={18} />
+                ) : (
+                  <Eye aria-hidden="true" size={18} />
+                )}
+              </button>
+            </div>
           </div>
 
           {error ? (
