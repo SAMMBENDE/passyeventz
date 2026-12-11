@@ -20,6 +20,13 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Progressive web app
+
+The app includes an installable web manifest and brand icons. In production, a
+service worker provides an offline fallback for public page navigations. It does
+not cache admin pages, API responses, or payment pages. Browsers require HTTPS
+for PWA installation; use the production site to test installation.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
