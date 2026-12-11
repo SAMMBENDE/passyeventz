@@ -122,15 +122,23 @@ after the booking/payment deadline are not captured.
 
 ## Admin access
 
-The admin area uses a single administrator account. Add these values to the
-ignored `.env.local` file and configure the same values in the production
-environment:
+The admin area accepts multiple administrator accounts. Add `ADMIN_ACCOUNTS`
+to the ignored `.env.local` file and configure the same value in the production
+environment as a JSON array of email/password-hash pairs:
 
-- `ADMIN_EMAIL`: the administrator's sign-in email.
-- `ADMIN_PASSWORD_HASH`: run `npm run admin:hash-password` in a terminal to
-  create a scrypt hash; the password is entered without being echoed.
+- `ADMIN_ACCOUNTS`: for example,
+  `[{"email":"admin@example.com","passwordHash":"<scrypt-hash>"},{"email":"another-admin@example.com","passwordHash":"<scrypt-hash>"}]`.
+  Keep each account's password hash private.
 - `ADMIN_SESSION_SECRET`: a private random secret of at least 32 bytes (for
   example, generate one locally with `openssl rand -base64 32`).
+
+To set or change an account password, run `npm run admin:hash-password` in a
+terminal. Enter a password of at least 16 characters when prompted; input is
+not echoed, and the command prints a scrypt hash to add to that account's
+`passwordHash` field. Do not commit the hash or share the password in chat.
+If `ADMIN_ACCOUNTS` is unset, the legacy `ADMIN_EMAIL` and
+`ADMIN_PASSWORD_HASH` single-account configuration is still supported. When
+using `ADMIN_ACCOUNTS`, include every administrator who should retain access.
 
 Restart the app after changing environment values. Sign in at `/admin/login`.
 Sessions are signed, expire after eight hours, and use HttpOnly, SameSite
@@ -148,10 +156,10 @@ returns the quote to `revised` and concurrent stale edits are rejected. Priced
 quotes can be downloaded as a multipage PDF from the protected admin area.
 PDFs are generated on demand and are not emailed or stored in MongoDB.
 
-This minimal single-account implementation does not provide multi-factor
-authentication or distributed login throttling. Put a rate limit in front of
+This minimal implementation does not provide multi-factor authentication or
+distributed login throttling. Put a rate limit in front of
 the sign-in endpoint before exposing the admin site publicly; use a maintained
-authentication provider if multiple users, auditability, or MFA are required.
+authentication provider if auditability or MFA is required.
 
 Set `MONGODB_URI` in your ignored `.env.local` file before submitting quote
 requests locally. `POST /api/quotes` validates each request and stores it in
